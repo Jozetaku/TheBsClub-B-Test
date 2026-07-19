@@ -1,0 +1,24 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { existsSync, readFileSync } from 'node:fs';
+
+const rootUrl = new URL('../', import.meta.url);
+const read = (path) => readFileSync(new URL(path, rootUrl), 'utf8');
+
+test('identifies this repository as a non-production visual prototype', () => {
+  assert.ok(existsSync(new URL('README.md', rootUrl)));
+  const readme = read('README.md');
+  assert.match(readme, /The B's Club B Test/i);
+  assert.match(readme, /visual prototype/i);
+  assert.match(readme, /not the official live website/i);
+  assert.match(readme, /https:\/\/thebsclub\.ch/);
+  assert.match(readme, /No analytics or customer tracking/i);
+});
+
+test('keeps generated and local-only files out of git', () => {
+  const gitignore = read('.gitignore');
+  for (const entry of ['.superpowers/', '.worktrees/', 'node_modules/', '_site/', 'artifacts/']) {
+    assert.match(gitignore, new RegExp(`^${entry.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`, 'm'));
+  }
+  assert.ok(existsSync(new URL('.nojekyll', rootUrl)));
+});
