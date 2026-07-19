@@ -22,3 +22,16 @@ test('keeps generated and local-only files out of git', () => {
   }
   assert.ok(existsSync(new URL('.nojekyll', rootUrl)));
 });
+
+test('deploys only this static prototype to GitHub Pages', () => {
+  const workflow = read('.github/workflows/deploy-pages.yml');
+  assert.match(workflow, /branches:\s*\["main"\]/);
+  assert.match(workflow, /pages:\s*write/);
+  assert.match(workflow, /id-token:\s*write/);
+  assert.match(workflow, /actions\/configure-pages@v6/);
+  assert.match(workflow, /enablement:\s*true/);
+  assert.match(workflow, /cp index\.html styles\.css script\.js \.nojekyll _site\//);
+  assert.match(workflow, /cp -R images _site\/images/);
+  assert.match(workflow, /actions\/deploy-pages@v4/);
+  assert.doesNotMatch(workflow, /thebsclub\.ch|CNAME|analytics|tracking/i);
+});

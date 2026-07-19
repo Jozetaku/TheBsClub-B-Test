@@ -33,3 +33,11 @@ Then open `http://127.0.0.1:8765/`.
 ```powershell
 node --test
 ```
+
+## GitHub Pages preview
+
+After the Pages deployment succeeds, the visual prototype is available at:
+
+`https://jozetaku.github.io/TheBsClub-B-Test/`
+
+This preview is intentionally separate from `thebsclub.ch` and carries `noindex, nofollow`.
