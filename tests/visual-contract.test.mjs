@@ -24,6 +24,19 @@ test('provides keyboard focus and minimum target sizes', () => {
   assert.match(css, /\.category-rail button\s*\{[^}]*min-height:\s*44px/);
 });
 
+test('keeps the emphasized hero headline legible across the warm gradient', () => {
+  assert.match(css, /\.hero h1 em\s*\{[^}]*color:\s*var\(--ink\)/);
+  assert.match(css, /\.hero h1 em\s*\{[^}]*text-shadow:\s*[^;]*var\(--white\)/);
+});
+
+test('makes every primary navigation link a 44 pixel target', () => {
+  const nav = css.match(/#primary-nav a\s*\{([^}]*)\}/)?.[1] ?? '';
+  assert.match(nav, /min-width:\s*44px/);
+  assert.match(nav, /min-height:\s*44px/);
+  assert.match(nav, /padding:\s*[^;]*\b(?:10|11|12|13|14|15|16)px/);
+  assert.match(nav, /justify-content:\s*center/);
+});
+
 test('adds mobile safe-area spacing without horizontal overflow', () => {
   assert.match(css, /body\s*\{[^}]*overflow-x:\s*hidden/);
   assert.match(css, /@media\s*\(max-width:\s*760px\)/);
