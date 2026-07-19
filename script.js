@@ -4,6 +4,25 @@ export const normaliseCategory = (value) => categories.has(value) ? value : 'all
 
 export const motionAllowed = (reducedMotion) => !reducedMotion;
 
+export const getMediaPreferences = (matchMedia) => {
+  if (typeof matchMedia !== 'function') {
+    return { reducedMotion: true, finePointer: false };
+  }
+
+  try {
+    return {
+      reducedMotion: Boolean(matchMedia('(prefers-reduced-motion: reduce)').matches),
+      finePointer: Boolean(matchMedia('(pointer: fine)').matches),
+    };
+  } catch {
+    return { reducedMotion: true, finePointer: false };
+  }
+};
+
+export const menuLabelFor = (isOpen) => (
+  isOpen ? 'Close primary navigation' : 'Open primary navigation'
+);
+
 export const getTilt = ({ clientX, clientY }, rect, maxDegrees = 4) => {
   const x = Math.max(-1, Math.min(1, (clientX - (rect.left + rect.width / 2)) / (rect.width / 2)));
   const y = Math.max(-1, Math.min(1, (clientY - (rect.top + rect.height / 2)) / (rect.height / 2)));
@@ -17,19 +36,22 @@ export const getTilt = ({ clientX, clientY }, rect, maxDegrees = 4) => {
 const initialise = () => {
   document.documentElement.classList.add('js');
 
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const media = getMediaPreferences(window.matchMedia);
   const menuToggle = document.querySelector('.menu-toggle');
+  const menuLabel = menuToggle?.querySelector('.sr-only');
   const nav = document.querySelector('#primary-nav');
 
-  const closeMenu = () => {
-    menuToggle?.setAttribute('aria-expanded', 'false');
-    nav?.classList.remove('is-open');
+  const setMenuState = (isOpen) => {
+    menuToggle?.setAttribute('aria-expanded', String(isOpen));
+    menuLabel && (menuLabel.textContent = menuLabelFor(isOpen));
+    nav?.classList.toggle('is-open', isOpen);
   };
+
+  const closeMenu = () => setMenuState(false);
 
   menuToggle?.addEventListener('click', () => {
     const open = menuToggle.getAttribute('aria-expanded') !== 'true';
-    menuToggle.setAttribute('aria-expanded', String(open));
-    nav?.classList.toggle('is-open', open);
+    setMenuState(open);
   });
 
   nav?.addEventListener('click', (event) => {
@@ -60,7 +82,7 @@ const initialise = () => {
   }
 
   const reveals = [...document.querySelectorAll('.reveal')];
-  if ('IntersectionObserver' in window && motionAllowed(reducedMotion.matches)) {
+  if ('IntersectionObserver' in window && motionAllowed(media.reducedMotion)) {
     const observer = new IntersectionObserver((entries) => {
       for (const entry of entries) {
         if (entry.isIntersecting) {
@@ -78,7 +100,7 @@ const initialise = () => {
   const parallax = document.querySelector('.parallax-layer');
   const stage = document.querySelector('.hero-stage');
 
-  if (stage && parallax && motionAllowed(reducedMotion.matches) && window.matchMedia('(pointer: fine)').matches) {
+  if (stage && parallax && motionAllowed(media.reducedMotion) && media.finePointer) {
     stage.addEventListener('pointermove', (event) => {
       const { rotateX, rotateY } = getTilt(event, stage.getBoundingClientRect());
       parallax.style.transform = `rotate(5deg) perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;

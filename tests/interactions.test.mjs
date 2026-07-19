@@ -1,6 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { getTilt, motionAllowed, normaliseCategory } from '../script.js';
+import {
+  getMediaPreferences,
+  getTilt,
+  menuLabelFor,
+  motionAllowed,
+  normaliseCategory,
+} from '../script.js';
 
 test('normalises only supported drink categories', () => {
   for (const value of ['all', 'bubble-tea', 'fruit', 'matcha']) {
@@ -20,4 +26,16 @@ test('maps pointer position to restrained card tilt', () => {
 test('disables decorative motion when reduced motion is requested', () => {
   assert.equal(motionAllowed(false), true);
   assert.equal(motionAllowed(true), false);
+});
+
+test('uses a static visible fallback when media queries are unavailable', () => {
+  assert.deepEqual(getMediaPreferences(undefined), {
+    reducedMotion: true,
+    finePointer: false,
+  });
+});
+
+test('keeps the menu label synchronized with the expanded state', () => {
+  assert.equal(menuLabelFor(false), 'Open primary navigation');
+  assert.equal(menuLabelFor(true), 'Close primary navigation');
 });
