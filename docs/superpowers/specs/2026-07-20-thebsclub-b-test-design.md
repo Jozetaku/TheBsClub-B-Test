@@ -120,7 +120,7 @@ Depth is created with overlapping photographs, borders, shadows, asymmetric radi
 ## Interaction and Motion
 
 - The header remains sticky.
-- A horizontal colour-coded category rail supports Bubble Tea, Matcha, and Coffee exploration.
+- A horizontal colour-coded category rail supports Bubble Tea, Fruit, and Matcha exploration, matching the three confirmed featured drinks.
 - The hero product layers use subtle pointer parallax on pointer-capable devices.
 - Sections reveal with short colour wipes and text transitions as they enter the viewport.
 - Product cards use restrained tilt and scale feedback on hover.
