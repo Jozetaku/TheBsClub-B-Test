@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="A colourful visual prototype for The B's Club in Interlaken.">
+  <title>The B's Club B Test — Full Dopamine Visual Prototype</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="script.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="The B's Club B Test home">
+      <img src="images/logo-sm.png" alt="" width="300" height="447">
+      <span><strong>The B's Club</strong><small>Interlaken · B Test</small></span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+      <span aria-hidden="true">Menu</span><span class="sr-only">Open primary navigation</span>
+    </button>
+    <nav id="primary-nav" aria-label="Primary navigation">
+      <a href="#drinks">Drinks</a><a href="#story">Our Story</a><a href="#visit">Visit</a>
+    </nav>
+    <a class="button header-directions" href="https://maps.google.com/?q=Jungfraustrasse+46,+3800+Interlaken" target="_blank" rel="noopener">Get Directions <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="hero-copy reveal">
+        <p class="eyebrow">The colourful stop in Interlaken</p>
+        <h1>Sip the <em>good mood.</em></h1>
+        <p class="hero-lead">Bubble tea, matcha and coffee made for bright little moments in the heart of town.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="https://maps.google.com/?q=Jungfraustrasse+46,+3800+Interlaken" target="_blank" rel="noopener">Get Directions <span aria-hidden="true">↗</span></a>
+          <a class="button button-secondary" href="#drinks">Explore Drinks</a>
+        </div>
+      </div>
+      <div class="hero-stage" aria-label="Featured Brown Sugar Milk Tea">
+        <span class="hero-orb" aria-hidden="true"></span>
+        <figure class="hero-card parallax-layer">
+          <img src="images/brown-sugar-milk-tea.jpg" alt="Brown Sugar Milk Tea with tapioca pearls" width="784" height="1168">
+          <figcaption>Brown Sugar Milk Tea</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <aside class="trust-strip" aria-label="Store highlights">
+      <span>Loved by locals &amp; travellers</span><span>Open daily 11:00–19:00</span><span>Interlaken</span>
+    </aside>
+
+    <section class="drinks" id="drinks">
+      <div class="section-heading reveal"><p class="eyebrow">01 · Popular drinks</p><h2>Pick your colour.<br>Find your favourite.</h2></div>
+      <div class="category-rail" aria-label="Filter drinks">
+        <button type="button" data-category-button="all" aria-pressed="true">All</button>
+        <button type="button" data-category-button="bubble-tea" aria-pressed="false">Bubble Tea</button>
+        <button type="button" data-category-button="fruit" aria-pressed="false">Fruit</button>
+        <button type="button" data-category-button="matcha" aria-pressed="false">Matcha</button>
+      </div>
+      <div class="drink-grid">
+        <article class="drink-card reveal" data-category="bubble-tea">
+          <img src="images/brown-sugar-milk-tea.jpg" alt="Iced Brown Sugar Milk Tea" width="784" height="1168" loading="lazy" decoding="async">
+          <div><p>Bubble tea</p><h3>Brown Sugar Milk Tea</h3></div>
+        </article>
+        <article class="drink-card reveal" data-category="fruit">
+          <img src="images/yummy-strawberry-campaign.webp" alt="Iced Yummy Strawberry drink" width="900" height="1296" loading="lazy" decoding="async">
+          <div><p>Fruit drink</p><h3>Yummy Strawberry</h3></div>
+        </article>
+        <article class="drink-card reveal" data-category="matcha">
+          <img src="images/matcha-latte.jpg" alt="Iced Matcha Latte" width="784" height="1168" loading="lazy" decoding="async">
+          <div><p>Matcha</p><h3>Matcha Latte</h3></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="story" id="story">
+      <img src="images/hero-alps-cafe.jpg" alt="A bright café pause in Interlaken" width="1168" height="784" loading="lazy" decoding="async">
+      <div class="story-copy reveal"><p class="eyebrow">02 · The feeling</p><h2>Your bright pause between adventures.</h2><p>A friendly stop for travellers, families, young locals and anyone who wants a colourful break.</p></div>
+    </section>
+
+    <section class="visit" id="visit">
+      <div class="visit-copy reveal">
+        <p class="eyebrow">03 · Come say hi</p><h2>Right in the heart of Interlaken.</h2>
+        <address>Jungfraustrasse 46, 3800 Interlaken</address>
+        <p>Open daily · 11:00–19:00</p>
+        <p><a href="tel:+41762262722">+41 76 226 27 22</a></p>
+        <a class="button button-primary" href="https://maps.google.com/?q=Jungfraustrasse+46,+3800+Interlaken" target="_blank" rel="noopener">Get Directions <span aria-hidden="true">↗</span></a>
+      </div>
+      <a class="map-card" href="https://maps.google.com/?q=Jungfraustrasse+46,+3800+Interlaken" target="_blank" rel="noopener" aria-label="Open directions to Jungfraustrasse 46 in Google Maps"><span>Jungfraustrasse 46<br>Interlaken</span><strong>Open map ↗</strong></a>
+    </section>
+  </main>
+
+  <footer><p>Experimental B Test visual prototype · Not the official live website</p><a href="https://thebsclub.ch">Visit thebsclub.ch</a></footer>
+  <a class="mobile-directions" id="mobile-directions" href="https://maps.google.com/?q=Jungfraustrasse+46,+3800+Interlaken" target="_blank" rel="noopener">Directions <span aria-hidden="true">↗</span></a>
+</body>
+</html>
