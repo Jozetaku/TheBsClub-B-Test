@@ -6,6 +6,7 @@ import {
   menuLabelFor,
   motionAllowed,
   normaliseCategory,
+  shouldRestoreMenuFocus,
 } from '../script.js';
 
 test('normalises only supported drink categories', () => {
@@ -38,4 +39,10 @@ test('uses a static visible fallback when media queries are unavailable', () => 
 test('keeps the menu label synchronized with the expanded state', () => {
   assert.equal(menuLabelFor(false), 'Open primary navigation');
   assert.equal(menuLabelFor(true), 'Close primary navigation');
+});
+
+test('returns focus to the toggle only when Escape closes an open menu', () => {
+  assert.equal(shouldRestoreMenuFocus('Escape', true), true);
+  assert.equal(shouldRestoreMenuFocus('Escape', false), false);
+  assert.equal(shouldRestoreMenuFocus('Enter', true), false);
 });

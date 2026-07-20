@@ -23,6 +23,8 @@ export const menuLabelFor = (isOpen) => (
   isOpen ? 'Close primary navigation' : 'Open primary navigation'
 );
 
+export const shouldRestoreMenuFocus = (key, isOpen) => key === 'Escape' && isOpen;
+
 export const getTilt = ({ clientX, clientY }, rect, maxDegrees = 4) => {
   const x = Math.max(-1, Math.min(1, (clientX - (rect.left + rect.width / 2)) / (rect.width / 2)));
   const y = Math.max(-1, Math.min(1, (clientY - (rect.top + rect.height / 2)) / (rect.height / 2)));
@@ -47,7 +49,11 @@ const initialise = () => {
     nav?.classList.toggle('is-open', isOpen);
   };
 
-  const closeMenu = () => setMenuState(false);
+  const closeMenu = (restoreFocus = false) => {
+    const wasOpen = menuToggle?.getAttribute('aria-expanded') === 'true';
+    setMenuState(false);
+    if (restoreFocus && wasOpen) menuToggle?.focus();
+  };
 
   menuToggle?.addEventListener('click', () => {
     const open = menuToggle.getAttribute('aria-expanded') !== 'true';
@@ -59,7 +65,9 @@ const initialise = () => {
   });
 
   document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') closeMenu();
+    if (shouldRestoreMenuFocus(event.key, menuToggle?.getAttribute('aria-expanded') === 'true')) {
+      closeMenu(true);
+    }
   });
 
   const categoryButtons = [...document.querySelectorAll('[data-category-button]')];
